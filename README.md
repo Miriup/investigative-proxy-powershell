@@ -1,6 +1,6 @@
 # ProxyCapture
 
-A Fiddler-like HTTP/HTTPS debugging proxy written in PowerShell. It runs on Windows PowerShell 5.1 and on PowerShell 7+.
+An HTTP/HTTPS debugging proxy written in PowerShell. It runs on Windows PowerShell 5.1 and on PowerShell 7+.
 
 It records exactly what a Windows desktop application sends to a web server (for example while it signs in to its own server), and turns that traffic into a HAR 1.2 file for troubleshooting server-side problems.
 - The HAR opens in Chrome DevTools and in replay tooling such as a `-ReplayHar` script.
