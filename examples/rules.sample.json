@@ -1,0 +1,43 @@
+{
+  "rules": [
+    {
+      "name": "fake-account-self",
+      "method": "GET",
+      "urlPattern": "/api/account/self\\?",
+      "action": "respond",
+      "status": 200,
+      "headers": { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" },
+      "bodyFile": "account-self.json"
+    },
+    {
+      "name": "slow-item-details",
+      "method": "GET",
+      "urlPattern": "/api/items/[0-9a-f]{32}/details",
+      "action": "delay",
+      "delayMs": 30000
+    },
+    {
+      "name": "reset-token-exchange",
+      "method": "POST",
+      "urlPattern": "/oauth2/token$",
+      "action": "drop",
+      "mode": "reset"
+    },
+    {
+      "name": "no-gzip",
+      "urlPattern": ".*",
+      "action": "modifyHeader",
+      "target": "request",
+      "headerName": "Accept-Encoding",
+      "headerValue": "identity"
+    },
+    {
+      "name": "strip-hsts",
+      "urlPattern": ".*",
+      "action": "modifyHeader",
+      "target": "response",
+      "headerName": "Strict-Transport-Security",
+      "headerValue": null
+    }
+  ]
+}

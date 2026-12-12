@@ -1,0 +1,5 @@
+*.har
+*.journal.jsonl
+*.tmp
+TestResults/
+testResults.xml

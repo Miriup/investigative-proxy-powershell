@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>ProxyCapture.Session</Name>
+      <ViewSelectedBy><TypeName>ProxyCapture.Session</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Id</Label><Width>5</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Started</Label><Width>12</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Conn</Label><Width>5</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Method</Label><Width>7</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Status</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Bytes</Label><Width>9</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Ms</Label><Width>7</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Url</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Id</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>$_.StartedUtc.ToLocalTime().ToString('HH:mm:ss.fff')</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>ConnectionId</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Method</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($_.Error) { 'ERR' } else { $_.Status }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>ResponseBodySize</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>[int]$_.TotalMs</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>Url</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>
