@@ -7,6 +7,10 @@
     ./tests/Invoke-Tests.ps1 -IncludeNetwork     # also the public HTTPS test (needs internet, uses -UpstreamProxy System)
     ./tests/Invoke-Tests.ps1 -Path Unit
 #>
+# Copyright 2026 Dirk Tilger <dirk@systemication.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 [CmdletBinding()]
 param(
     [ValidateSet('All', 'Unit', 'Integration')][string]$Path = 'All',

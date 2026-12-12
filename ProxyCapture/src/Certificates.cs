@@ -1,3 +1,8 @@
+// Copyright 2026 Dirk Tilger <dirk@systemication.com>
+// SPDX-License-Identifier: Apache-2.0
+// Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
 // ProxyCapture - root CA and per-host leaf certificates; TLS helpers (ALPN where the runtime supports it).
 using System;
 using System.Collections.Concurrent;

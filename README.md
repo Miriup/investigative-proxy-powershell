@@ -276,6 +276,18 @@ Captured `Authorization: NTLM|Negotiate` headers are removed before sending, bec
   - rules, breakpoints with a stub editor, resend, and upstream chaining.
 - **Windows-only checks** (real WinINET, Schannel, CurrentUser\Root, SSPI) are tagged `Windows`. Run `Invoke-Pester -Path tests -Tag Windows` on a Windows machine.
 
+## Licence
+
+Copyright 2026 Dirk Tilger.
+
+ProxyCapture is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for the copyright notice and third-party attributions.
+
+## Disclaimer
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DAMAGES ARISING FROM ITS USE (see sections 7 and 8 of the licence).
+
+ProxyCapture intercepts network traffic, can decrypt TLS with a locally created root certificate, changes per-user proxy settings, and writes captured data that may contain credentials to disk. Use it only on systems and traffic you are authorised to inspect. You are responsible for protecting the captures and deleting them when they are no longer needed.
+
 ## Third-party code
 
 `ProxyCapture/src/Brotli` is the C# Brotli decoder from [google/brotli](https://github.com/google/brotli) (MIT licence, see `ProxyCapture/src/Brotli/LICENSE`). It is used when the runtime has no `BrotliStream`, as on Windows PowerShell 5.1. The Brotli test vectors in `tests/testdata/brotli` come from the same project.

@@ -1,3 +1,8 @@
+// Copyright 2026 Dirk Tilger <dirk@systemication.com>
+// SPDX-License-Identifier: Apache-2.0
+// Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
 // ProxyCapture - the proxy engine: loopback listener, one dedicated thread per client connection,
 // each client connection paired 1:1 with its own upstream connection for its whole lifetime.
 using System;

@@ -1,3 +1,8 @@
+// Copyright 2026 Dirk Tilger <dirk@systemication.com>
+// SPDX-License-Identifier: Apache-2.0
+// Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
 // ProxyCapture - raw HTTP/1.1 client used by the composer (Invoke-CaptureResend). Sends exactly the given head/body.
 using System;
 using System.Collections.Generic;

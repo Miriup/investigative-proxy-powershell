@@ -1,3 +1,8 @@
+// Copyright 2026 Dirk Tilger <dirk@systemication.com>
+// SPDX-License-Identifier: Apache-2.0
+// Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
 // ProxyCapture - WinINET per-user proxy settings (read/write/notify), PAC resolution via WinHTTP,
 // and a last-resort guard that restores the settings when the process exits or the console window is closed.
 using System;

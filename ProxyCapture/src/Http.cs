@@ -1,3 +1,8 @@
+// Copyright 2026 Dirk Tilger <dirk@systemication.com>
+// SPDX-License-Identifier: Apache-2.0
+// Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
 // ProxyCapture - HTTP/1.x primitives: headers, message heads, parser.
 // C# 5 only (Windows PowerShell 5.1 compiles Add-Type code with the .NET Framework csc).
 using System;
