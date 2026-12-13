@@ -68,6 +68,17 @@ You'll see two confirmations: PowerShell's `-Confirm` prompt, then the Windows s
 
 The CA is trusted only for your user (`CurrentUser\Root`). Applications built on .NET, WinINET, Edge/Chromium or WebView2 use that store.
 
+**Where the CA lives, and trusting it manually.** The CA is not a file: it is in your certificate store under *Current User → Personal* (`Cert:\CurrentUser\My`, subject contains `O=ProxyCapture (local debugging CA)`). The per-host leaf certificates exist in memory only. If trusting fails (for example because Windows refuses the change), trust it by hand. Only the public certificate is exported:
+
+```powershell
+$ca = Get-ChildItem Cert:\CurrentUser\My | Where-Object Subject -like '*O=ProxyCapture*' | Sort-Object NotAfter | Select-Object -Last 1
+Export-Certificate -Cert $ca -FilePath "$env:TEMP\ProxyCaptureRoot.cer" | Out-Null
+Import-Certificate -FilePath "$env:TEMP\ProxyCaptureRoot.cer" -CertStoreLocation Cert:\CurrentUser\Root
+Remove-Item "$env:TEMP\ProxyCaptureRoot.cer"
+```
+
+In the GUI: `certmgr.msc` → *Personal → Certificates* → export the ProxyCapture certificate *without* its private key (DER), then import that file under *Trusted Root Certification Authorities → Certificates*. `Remove-ProxyRootCertificate` removes it again either way.
+
 ### 2. Start the capture, filtered to the server's host
 
 Close the application first. Many applications read the proxy settings only at start-up.

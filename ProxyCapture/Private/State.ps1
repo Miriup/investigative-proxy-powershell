@@ -33,15 +33,21 @@ function Protect-PathForCurrentUser {
     param([Parameter(Mandatory)][string]$Path)
     try {
         if (Test-IsWindows) {
-            $item = Get-Item -LiteralPath $Path -Force
-            $acl = Get-Acl -LiteralPath $Path
+            # Read and write the DACL only. Get-Acl/Set-Acl round-trip the whole security descriptor including the
+            # SACL, which needs SeSecurityPrivilege that normal users don't have.
+            $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop
+            $sections = [System.Security.AccessControl.AccessControlSections]::Access
+            $hasInstanceApi = [bool]($item.GetType().GetMethod('GetAccessControl', [type[]]@([System.Security.AccessControl.AccessControlSections])))
+            if ($hasInstanceApi) { $acl = $item.GetAccessControl($sections) }                                   # .NET Framework
+            else { $acl = [System.IO.FileSystemAclExtensions]::GetAccessControl($item, $sections) }          # .NET Core
             $acl.SetAccessRuleProtection($true, $false)
-            foreach ($rule in @($acl.Access)) { [void]$acl.RemoveAccessRule($rule) }
+            foreach ($rule in @($acl.GetAccessRules($true, $false, [System.Security.Principal.SecurityIdentifier]))) { [void]$acl.RemoveAccessRule($rule) }
             $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
             $inherit = if ($item.PSIsContainer) { 'ContainerInherit, ObjectInherit' } else { 'None' }
             $rule = New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, 'None', 'Allow')
             $acl.AddAccessRule($rule)
-            Set-Acl -LiteralPath $Path -AclObject $acl
+            if ($hasInstanceApi) { $item.SetAccessControl($acl) }
+            else { [System.IO.FileSystemAclExtensions]::SetAccessControl($item, $acl) }
         }
         else {
             $isDir = (Get-Item -LiteralPath $Path -Force).PSIsContainer

@@ -69,13 +69,18 @@ function New-ProxyRootCertificate {
         }
         $cert = @(Find-ProxyRootCertificate -StoreName My -Thumbprint $created.Thumbprint)[0]
         if (-not $cert) { $cert = $created }
-        Write-StateFile -Kind ca -Data ([pscustomobject]@{
-                Thumbprint = $created.Thumbprint
-                Subject    = $created.Subject
-                Created    = (Get-Date).ToString('o')
-                NotAfter   = $created.NotAfter.ToString('o')
-                Stores     = @('CurrentUser\My')
-            })
+        # The state file only helps cleanup; Remove-ProxyRootCertificate also finds the CA by its subject.
+        try {
+            Write-StateFile -Kind ca -Data ([pscustomobject]@{
+                    Thumbprint = $created.Thumbprint
+                    Subject    = $created.Subject
+                    Created    = (Get-Date).ToString('o')
+                    NotAfter   = $created.NotAfter.ToString('o')
+                    Stores     = @('CurrentUser\My')
+                })
+        }
+        catch { Write-Warning "Could not write the CA state file: $($_.Exception.Message). Cleanup still works (Remove-ProxyRootCertificate finds the CA by its subject)." }
+        Write-Host "Root CA $($created.Thumbprint) created in Cert:\CurrentUser\My ($($created.Subject))." -ForegroundColor Yellow
     }
 
     if ($ExportCerPath) {
@@ -92,16 +97,28 @@ function New-ProxyRootCertificate {
             try {
                 $root.Open('ReadWrite')
                 $root.Add((New-Object System.Security.Cryptography.X509Certificates.X509Certificate2(, $cert.RawData)))
-                $state = Read-StateFile -Kind ca
-                if ($state) {
-                    $stores = @($state.Stores) + 'CurrentUser\Root' | Select-Object -Unique
-                    $state.Stores = $stores
-                    Write-StateFile -Kind ca -Data $state
+                try {
+                    $state = Read-StateFile -Kind ca
+                    if ($state) {
+                        $stores = @($state.Stores) + 'CurrentUser\Root' | Select-Object -Unique
+                        $state.Stores = $stores
+                        Write-StateFile -Kind ca -Data $state
+                    }
                 }
+                catch { Write-Warning "Could not update the CA state file: $($_.Exception.Message)" }
                 Write-Host "Root CA $($cert.Thumbprint) is now trusted in CurrentUser\Root. Remove it with Remove-ProxyRootCertificate." -ForegroundColor Yellow
             }
-            catch [System.Security.Cryptography.CryptographicException], [System.PlatformNotSupportedException] {
-                Write-Warning "Could not add the CA to CurrentUser\Root on this platform: $($_.Exception.Message). Use -ExportCerPath and configure the client to trust it."
+            catch {
+                $msg = "Could not add the CA to CurrentUser\Root: $($_.Exception.Message)"
+                if (Test-IsWindows) {
+                    $msg += "`nTrust it manually (public certificate only; Windows asks for confirmation):" +
+                    "`n  `$ca = Get-Item Cert:\CurrentUser\My\$($cert.Thumbprint)" +
+                    "`n  Export-Certificate -Cert `$ca -FilePath `"`$env:TEMP\ProxyCaptureRoot.cer`" | Out-Null" +
+                    "`n  Import-Certificate -FilePath `"`$env:TEMP\ProxyCaptureRoot.cer`" -CertStoreLocation Cert:\CurrentUser\Root" +
+                    "`n  Remove-Item `"`$env:TEMP\ProxyCaptureRoot.cer`""
+                }
+                else { $msg += '. Use -ExportCerPath and configure the client to trust it.' }
+                Write-Warning $msg
             }
             finally { $root.Close() }
         }
